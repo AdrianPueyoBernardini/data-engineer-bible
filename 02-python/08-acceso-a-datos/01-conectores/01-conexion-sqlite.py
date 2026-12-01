@@ -35,22 +35,31 @@ try:
     print("Cambios comiteados")
     conexion.commit()
 
+# PASO EXTRA: Excepción para rollback en caso de error   
+except Exception as e:
+    conexion.rollback()
+    print(e)
+
 finally:
 # PASO 5: Cerramos la conexión
     conexion.close()
     print("Primer conexión cerrada")
 
+
+
+#----------------------------------------------------------
 # PASO 6: Abrimos de nuevo la conexión (la hemos cerrado)
 conexion = sqlite3.connect(ruta)
 
-# PASO 7: hacemos SELECT
+# PASO 7: hacemos SELECT PARAMETRIZADO
 try:
     select = conexion.execute("""
         SELECT * 
         FROM salas_prueba
-    """).fetchone()
+        WHERE id = ?
+    """, (22,))
 
-    print(select)
+    print(select.fetchone())
 
 finally:
     conexion.close()
@@ -69,3 +78,4 @@ try:
     print(select2)
 finally:
     conexion.close
+

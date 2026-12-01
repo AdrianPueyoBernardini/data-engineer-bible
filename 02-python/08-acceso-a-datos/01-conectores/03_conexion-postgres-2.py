@@ -12,3 +12,4 @@ with psycopg2.connect(
         cur.execute("SELECT COUNT(*) FROM ibon")
         print(cur.fetchone())
         cur.close()
+

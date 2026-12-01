@@ -22,4 +22,6 @@ except Exception:
 finally:
     mi_pool.putconn(conn)
 
+    
+
 
