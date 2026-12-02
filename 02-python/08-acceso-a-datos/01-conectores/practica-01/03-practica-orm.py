@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, select, String
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session, text
 
 # 0) ENGINE: la conexión a la base de datos (cambia usuario, clave, puerto y nombre por los tuyos)
 engine = create_engine("postgresql+psycopg2://usuario:clave@localhost:5432/midb")
@@ -31,3 +31,20 @@ with Session(engine) as session:
     except Exception:
         session.rollback()                                    # algo falló: se deshace todo
         raise                                                 # y se avisa del error
+
+# 5) BUSCAR POR CLAVE PRIMARIA, MODIFICAR Y BORRAR
+with Session(engine) as session:
+    ibon = session.get(Ibon, 1)                               # SELECT … WHERE id = 1  (None si no existe)
+    if ibon:
+        ibon.altitud_m = 2210                                 # cambio el atributo: la sesión lo detecta
+        session.commit()                                      # UPDATE ibon SET altitud_m = 2210 WHERE id = 1
+
+        session.delete(ibon)                                  # lo marco para borrar
+        session.commit()                                      # DELETE FROM ibon WHERE id = 1
+
+with Session(engine) as session:
+    total = session.execute(
+        text("SELECT count(*) FROM ibon WHERE altitud_m > :alt"),   # marcador con nombre
+        {"alt": 2200}                                         # valores en un diccionario
+    ).scalar()                                                # .scalar() → un único valor
+    print(total)
