@@ -1,0 +1,51 @@
+{
+  "_comentario": "Datos ficticios/ilustrativos del lote de ensayo. Sustituye por rutas de tu rutas.csv si quieres.",
+  "valles": [
+    {"id_valle": "V01", "nombre": "Tena", "normativa": "Acampada prohibida a menos de una hora de un refugio."},
+    {"id_valle": "V02", "nombre": "Ordesa", "normativa": "Parque Nacional: vivac solo en zonas autorizadas; perros no permitidos."},
+    {"id_valle": "V03", "nombre": "Benasque", "normativa": "Parque Natural: vivac por encima de 2500 m con aviso previo."}
+  ],
+  "rutas": [
+    {
+      "id_ruta": "R001", "nombre": "Ibones de Anayet", "distancia_km": 11.5, "desnivel_m": 650,
+      "dificultad": "media", "id_valle": "V01",
+      "ficha": {"material": ["botas", "bastones"], "temporada": "verano", "requiere_permiso": false,
+                "punto_agua": true, "etiquetas": ["ibones", "circular"]}
+    },
+    {
+      "id_ruta": "R002", "nombre": "Ibon de Respomuso", "distancia_km": 16.0, "desnivel_m": 1000,
+      "dificultad": "alta", "id_valle": "V01",
+      "ficha": {"material": ["botas", "bastones", "crampones"], "temporada": "verano",
+                "punto_agua": null, "altitud_max_m": 2200}
+    },
+    {
+      "id_ruta": "R003", "nombre": "Faja de Pelay", "distancia_km": 14.0, "desnivel_m": 400,
+      "dificultad": "media", "id_valle": "V02",
+      "ficha": {"material": ["botas"], "requiere_permiso": false, "punto_agua": false,
+                "etiquetas": ["faja", "vistas"]}
+    },
+    {
+      "id_ruta": "R004", "nombre": "Circo de Soaso", "distancia_km": 17.0, "desnivel_m": 450,
+      "dificultad": "baja", "id_valle": "V02",
+      "ficha": {}
+    },
+    {
+      "id_ruta": "R005", "nombre": "Brecha de Rolando", "distancia_km": 18.5, "desnivel_m": 1200,
+      "dificultad": "alta", "id_valle": "V02",
+      "ficha": null
+    },
+    {
+      "id_ruta": "R006", "nombre": "Aneto por la Renclusa", "distancia_km": 20.0, "desnivel_m": 1800,
+      "dificultad": "muy_alta", "id_valle": "V03",
+      "ficha": {"material": ["botas", "crampones", "piolet", "casco"], "temporada": "verano",
+                "requiere_permiso": true, "punto_agua": true, "altitud_max_m": 3404,
+                "etiquetas": ["tresmil"]}
+    }
+  ],
+  "planes": [
+    {"id_plan": "P001", "id_ruta": "R001", "fecha_inicio": "2027-07-10", "fecha_fin": "2027-07-10",
+     "estado": "planificado", "nombre_ruta_al_planificar": "Ibones de Anayet"},
+    {"id_plan": "P002", "id_ruta": "R003", "fecha_inicio": "2027-07-12", "fecha_fin": "2027-07-12",
+     "estado": "planificado", "nombre_ruta_al_planificar": "Faja de Pelay"}
+  ]
+}

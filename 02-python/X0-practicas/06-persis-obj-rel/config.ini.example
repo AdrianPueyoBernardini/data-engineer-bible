@@ -1,0 +1,10 @@
+; Copia este fichero como config.ini y ajusta los valores a tu laboratorio.
+; Las variables de entorno P4_PG_HOST, P4_PG_PORT, P4_PG_DBNAME, P4_PG_USER,
+; P4_PG_PASSWORD y P4_PG_SCHEMA tienen prioridad sobre este fichero.
+[postgres]
+host = localhost
+port = 5434
+dbname = p4_lab
+user = postgres
+password = CAMBIA_ESTA_CONTRASEÑA
+schema = p4_lab

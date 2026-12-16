@@ -1,0 +1,14 @@
+{
+  "_comentario": "Resultados esperados por identidad externa para los datos de ensayo.json (ficha de ensayo).",
+  "conteos_iniciales": {"valles": 3, "rutas": 6, "planes": 2},
+  "dificultad_alta": ["R002", "R005"],
+  "requiere_permiso_true": ["R006"],
+  "con_crampones": ["R002", "R006"],
+  "rutas_del_valle_Ordesa": ["R003", "R004", "R005"],
+  "rutas_del_valle_Tena": ["R001", "R002"],
+  "ficha_sql_null": ["R005"],
+  "ficha_vacia": ["R004"],
+  "clave_punto_agua_presente": ["R001", "R002", "R003", "R006"],
+  "punto_agua_null_json": ["R002"],
+  "punto_agua_texto_nulo_ingenuo": ["R002", "R004", "R005"]
+}
